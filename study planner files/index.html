@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner - Task Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="title">Study Planner</h1>
+                    <p class="subtitle">Organize • Focus • Achieve</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Task Counter -->
+            <section class="counter-section">
+                <div class="counter-card">
+                    <div class="counter-item total">
+                        <span class="counter-number" id="totalCount">0</span>
+                        <span class="counter-label">Total Tasks</span>
+                    </div>
+                    <div class="counter-item completed">
+                        <span class="counter-number" id="completedCount">0</span>
+                        <span class="counter-label">Completed</span>
+                    </div>
+                    <div class="counter-item pending">
+                        <span class="counter-number" id="pendingCount">0</span>
+                        <span class="counter-label">Remaining</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Motivational Quote Section -->
+            <section class="motivation-section">
+                <div class="quote-container">
+                    <p class="quote-text" id="dailyQuote">"Success is not final, failure is not fatal: it is the courage to continue that counts." - Winston Churchill</p>
+                    <button class="btn-quote" id="newQuoteBtn">✨ New Quote</button>
+                </div>
+            </section>
+
+            <!-- Add Task Section -->
+            <section class="add-task-section">
+                <h2 class="section-title">Add New Task</h2>
+                <form class="task-form" id="taskForm">
+                    <div class="form-row-top">
+                        <div class="form-group">
+                            <input 
+                                type="text" 
+                                id="subject" 
+                                class="form-input" 
+                                placeholder="Subject (e.g., Mathematics, History)"
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <select id="priority" class="form-input">
+                                <option value="low">🟢 Low Priority</option>
+                                <option value="medium" selected>🟡 Medium Priority</option>
+                                <option value="high">🔴 High Priority</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <textarea 
+                            id="details" 
+                            class="form-input textarea" 
+                            placeholder="Task details (e.g., Chapter 5 - Algebra fundamentals)"
+                            rows="3"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input 
+                                type="date" 
+                                id="deadline" 
+                                class="form-input" 
+                                required
+                            >
+                        </div>
+                        
+                        <div class="form-group">
+                            <input 
+                                type="time" 
+                                id="time" 
+                                class="form-input" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-add">
+                        <span class="btn-text">+ Add Task</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Filter Controls Section -->
+            <section class="filters-section">
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-input" 
+                            placeholder="🔍 Search tasks by subject or details..."
+                        >
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All Tasks</button>
+                        <button class="filter-btn" data-filter="pending">⏳ Pending</button>
+                        <button class="filter-btn" data-filter="completed">✅ Completed</button>
+                        <button class="filter-btn" data-filter="high">🔴 High Priority</button>
+                        <button class="filter-btn" data-filter="overdue">⚠️ Overdue</button>
+                    </div>
+                    <div class="sort-controls">
+                        <select id="sortSelect" class="sort-select">
+                            <option value="date-asc">📅 Due Date (Earliest)</option>
+                            <option value="date-desc">📅 Due Date (Latest)</option>
+                            <option value="priority">🔴 Priority</option>
+                            <option value="created">🕐 Recently Added</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks List Section -->
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Tasks</h2>
+                    <span class="filter-info" id="filterInfo"></span>
+                </div>
+                <div class="tasks-container" id="tasksContainer">
+                    <div class="empty-state">
+                        <p class="empty-text">📝 No tasks yet! Start by adding one above.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Completion Rate</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p id="completionPercent">0%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Time to Focus</h3>
+                        <p id="avgTime" class="stat-value">0h</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Streak</h3>
+                        <p id="streak" class="stat-value">0 days</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
